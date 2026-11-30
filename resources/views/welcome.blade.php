@@ -1,6 +1,6 @@
 <x-layouts.app title="Beranda">
     {{-- Hero Section --}}
-    <section class="relative overflow-hidden bg-gradient-to-br from-primary-dark via-blue-900 to-primary-light py-16 text-white">
+    <section class="relative overflow-hidden bg-gradient-to-br from-primary-dark via-blue-900 to-primary-light py-12 text-white sm:py-16">
         <div class="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-white/5"></div>
         <div class="absolute -left-10 bottom-0 h-60 w-60 rounded-full bg-white/5"></div>
 
@@ -14,11 +14,11 @@
                         </span>
                     @endif
 
-                    <h1 class="mt-4 font-serif text-4xl font-bold leading-tight lg:text-5xl">
+                    <h1 class="mt-4 break-words font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
                         {{ $pengaturan['nama_pemilihan'] ?? 'Pemilihan Ketua CSSMoRA' }}
                     </h1>
 
-                    <p class="mt-4 text-lg text-blue-200">
+                    <p class="mt-4 text-base text-blue-200 sm:text-lg">
                         {{ $pengaturan['deskripsi_hero'] ?? 'Mari berpartisipasi dalam menentukan pemimpin terbaik untuk masa depan CSSMoRA yang lebih baik.' }}
                     </p>
 
@@ -50,19 +50,19 @@
 
     {{-- Status Bar --}}
     <section class="relative z-10 mx-auto -mt-6 max-w-5xl px-4">
-        <div class="rounded-xl border border-slate-200 bg-white px-6 py-4 shadow-card">
+        <div class="rounded-xl border border-slate-200 bg-white px-4 py-4 shadow-card sm:px-6">
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div class="flex items-center space-x-3">
                     <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
                     </div>
-                    <div>
+                    <div class="min-w-0">
                         <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Periode Pemilihan</p>
                         @php
                             $mulai = isset($pengaturan['waktu_mulai']) ? \Carbon\Carbon::parse($pengaturan['waktu_mulai']) : null;
                             $selesai = isset($pengaturan['waktu_selesai']) ? \Carbon\Carbon::parse($pengaturan['waktu_selesai']) : null;
                         @endphp
-                        <p class="text-sm font-bold text-slate-900">
+                        <p class="break-words text-xs font-bold text-slate-900 sm:text-sm">
                             @if($mulai && $selesai)
                                 {{ $mulai->translatedFormat('d M Y') }} &ndash; {{ $selesai->translatedFormat('d M Y') }}
                                 <span class="text-xs font-normal text-slate-500">({{ $mulai->format('H.i') }} &ndash; {{ $selesai->format('H.i') }})</span>
@@ -77,7 +77,7 @@
                     <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                     </div>
-                    <div>
+                    <div class="min-w-0">
                         <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Status Pemilihan</p>
                         @php
                             $statusLabel = match($statusPemilihan) {
@@ -97,7 +97,7 @@
                     <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
                     </div>
-                    <div>
+                    <div class="min-w-0">
                         <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Status Suara Anda</p>
                         <span class="rounded-full border border-slate-300 px-3 py-0.5 text-xs font-bold text-slate-700">Belum Memilih</span>
                     </div>
@@ -120,7 +120,7 @@
         <div class="grid gap-6 md:grid-cols-2">
             @foreach($kandidatAktif as $kandidat)
                 <div class="group rounded-xl border-2 border-blue-100 bg-white p-6 shadow-card transition hover:border-blue-400 hover:shadow-lg">
-                    <div class="flex items-start gap-4">
+                    <div class="flex flex-wrap items-start gap-3 sm:flex-nowrap sm:gap-4">
                         <div class="flex-shrink-0">
                             <div class="flex h-10 w-10 items-center justify-center rounded-full bg-accent-lime text-sm font-bold text-primary-dark">
                                 {{ str_pad($kandidat['nomor_urut'], 2, '0', STR_PAD_LEFT) }}
@@ -139,17 +139,17 @@
                             </div>
                         </div>
 
-                        <div class="flex-1 min-w-0">
-                            <h3 class="text-lg font-bold text-slate-900">{{ $kandidat['nama'] }}</h3>
+                        <div class="min-w-0 basis-full sm:basis-0 sm:flex-1">
+                            <h3 class="break-words text-lg font-bold text-slate-900">{{ $kandidat['nama'] }}</h3>
                             <p class="text-xs text-blue-600 font-semibold">Calon Ketua & Wakil Ketua</p>
-                            <p class="mt-1 text-xs italic text-slate-500">"{{ $kandidat['tagline'] }}"</p>
+                            <p class="mt-1 break-words text-xs italic text-slate-500">"{{ $kandidat['tagline'] }}"</p>
 
                             <div class="mt-3">
                                 <p class="text-xs font-bold text-slate-700">
                                     <svg class="mr-1 inline h-3.5 w-3.5 text-accent-lime" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
                                     VISI
                                 </p>
-                                <p class="mt-0.5 text-xs text-slate-600 line-clamp-2">{{ $kandidat['visi'] }}</p>
+                                <p class="mt-0.5 break-words text-xs text-slate-600 line-clamp-2">{{ $kandidat['visi'] }}</p>
                             </div>
 
                             <div class="mt-2">
@@ -157,7 +157,7 @@
                                     <svg class="mr-1 inline h-3.5 w-3.5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
                                     MISI
                                 </p>
-                                <p class="mt-0.5 text-xs text-slate-600 line-clamp-2">{{ $kandidat['misi'][0] ?? '' }}</p>
+                                <p class="mt-0.5 break-words text-xs text-slate-600 line-clamp-2">{{ $kandidat['misi'][0] ?? '' }}</p>
                             </div>
                         </div>
                     </div>
@@ -176,7 +176,7 @@
     <section class="mx-auto max-w-5xl px-4 pb-12">
         <div class="grid gap-6 lg:grid-cols-2">
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-card">
-                <div class="flex items-center justify-between mb-4">
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                     <h3 class="flex items-center text-lg font-bold text-slate-900">
                         <svg class="mr-2 h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46" /></svg>
                         {{ $pengaturan['judul_pengumuman'] ?? 'Pengumuman Terbaru' }}
@@ -188,9 +188,9 @@
                         <div class="flex items-start space-x-3">
                             <span class="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-blue-500"></span>
                             <div>
-                                <p class="text-sm font-semibold text-slate-900">{{ $pengumuman['judul'] }}</p>
+                                <p class="break-words text-sm font-semibold text-slate-900">{{ $pengumuman['judul'] }}</p>
                                 <p class="text-xs text-slate-500">{{ \Carbon\Carbon::parse($pengumuman['dipublikasikan_pada'])->translatedFormat('d M Y') }}</p>
-                                <p class="mt-1 line-clamp-2 text-xs text-slate-600">{{ $pengumuman['isi'] }}</p>
+                                <p class="mt-1 break-words line-clamp-2 text-xs text-slate-600">{{ $pengumuman['isi'] }}</p>
                             </div>
                         </div>
                     @empty
